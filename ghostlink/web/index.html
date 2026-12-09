@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111a">
+<title>GHOSTLINK | Network Systems Lab</title>
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header class="topbar"><div class="brand">◇ GHOSTLINK</div><div class="tagline">NETWORK SYSTEMS LAB · SECURE GROUP COMMUNICATION</div></header>
+<main id="app">
+<section id="login" class="login">
+  <div class="eyebrow">ESTABLISH CONNECTION</div><h1>Enter the network</h1>
+  <p class="muted">Create a room or join an existing session.</p>
+  <label>DISPLAY ALIAS<input id="alias" maxlength="24" placeholder="e.g. Nova" autocomplete="nickname"></label>
+  <label>ROOM CODE<input id="room" maxlength="32" value="GHOST-01" autocomplete="off"></label>
+  <label>SHARED SECRET<input id="secret" type="password" placeholder="Enter room secret" autocomplete="off"></label>
+  <div class="actions"><button id="create" class="primary">Create room ↗</button><button id="join">Join room</button></div>
+  <div id="loginError" class="error" role="alert"></div>
+  <p class="hint">The secret is never transmitted. A derived verifier authenticates room membership.</p>
+</section>
+<section id="chat" class="chat hidden">
+  <aside class="panel roster">
+    <div class="eyebrow">ACTIVE SESSION</div><h2 id="roomTitle">GHOST-01</h2><div class="status"><i></i><span id="connection">Connected to relay</span></div>
+    <hr>
+    <div id="rosterDetails">
+      <div class="sectionhead">VERIFIED MEMBERS <b id="memberCount">0</b></div><div id="members" class="people"></div>
+      <div class="sectionhead visitorhead">UNVERIFIED VISITORS <b id="visitorCount">0</b></div><div id="visitors" class="people"></div>
+      <p class="hint">Visitors can request access, but cannot send messages to the private group channel.</p>
+    </div>
+    <div id="visitorPrivacy" class="privacy-note hidden">
+      <strong>OBSERVER MODE</strong>
+      <p>You are connected as an unverified visitor. Member identities and the participant roster are hidden from this session.</p>
+      <p>Private group messages are displayed only as encrypted packets.</p>
+      <form id="approvalForm" class="approvalForm hidden">
+        <div id="approvalStatus" class="approvalStatus">Enter the correct room key to complete verification.</div>
+        <input id="approvalSecret" type="password" placeholder="Enter the correct room key" autocomplete="off">
+        <button class="primary" type="submit">Verify and join</button>
+      </form>
+    </div>
+    <div id="roleBadge" class="role">VERIFIED MEMBER</div><button id="leave" class="textbutton">Leave session ↗</button>
+  </aside>
+  <section class="panel group">
+    <div class="grouphead"><div><div class="eyebrow">ENCRYPTED CHANNEL</div><h2>Group conversation</h2></div><span class="crypto">◇ AES-256-GCM</span></div>
+    <div class="notice">ⓘ Verified members see decrypted messages. Unverified visitors receive the same packets as ciphertext.</div>
+    <div id="messages" class="messages"><div class="empty">Secure channel established<br><span>Messages will appear here.</span></div></div>
+    <form id="sendForm" class="composer"><input id="message" placeholder="Write an encrypted message…" maxlength="2000" autocomplete="off"><button class="primary" type="submit">↑</button></form>
+  </section>
+  <aside class="panel visitors">
+    <div class="eyebrow">SECONDARY CHANNEL</div><h2>Visitor line</h2><p id="visitorLineDescription" class="muted">Anonymous messages delivered to unverified visitors.</p>
+    <div id="visitorMessages" class="visitorMessages"><div class="empty">No visitor messages yet.</div></div>
+    <form id="visitorForm" class="visitorComposer"><input id="visitorText" placeholder="Message visitors…" maxlength="1000"><button type="submit">Send</button></form>
+    <p class="hint">Sender identity is not included in this channel.</p>
+  </aside>
+</section>
+</main>
+<footer>GHOSTLINK / NETWORK SYSTEMS LAB <span>TCP · AUTHENTICATION · CONFIDENTIALITY · PRESENCE</span></footer>
+<script src="/assets/app.js" defer></script>
+</body></html>
