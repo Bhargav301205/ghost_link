@@ -1,4 +1,4 @@
-# 👻 GHOSTLINK
+#  GHOSTLINK
 ### Privacy-Aware Secure Group Communication System
 
 **GHOSTLINK** is a browser-based secure group communication prototype built to demonstrate Computer Networks concepts through encrypted messaging, WebSocket communication, anonymous visitor interaction, and controlled room access.
